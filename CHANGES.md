@@ -11,7 +11,8 @@ that change nothing for the study data but protect other users.
 1. **"Rest" PRS (Section 4.6; Figure 3B).** The paper defines the rest PRS as the loci whose genes
    match none of the pathways. The original code excluded every locus with *any* GO term of
    interest, so loci annotated only with cerebrospinal-fluid or proteostasis terms entered no
-   PRS (2 genotyped loci). The rest PRS now contains all genotyped index SNPs that are not in the
+   PRS (in the study data one genotyped locus: index SNP rs62291002, gene CCDC39, annotated only
+   with a cerebrospinal-fluid term). The rest PRS now contains all genotyped index SNPs that are not in the
    immune, senescence, reactive-oxygen or genome-maintenance pathway. All other PRS are unchanged.
    Figure 3B (rest) is recomputed with the corrected score; the analyses read the study table with
    the corrected rest PRS (`all_data_0524_rest_corrected.xlsx`, set in `config/config.R`). Because the
