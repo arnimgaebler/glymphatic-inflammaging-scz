@@ -1,0 +1,37 @@
+/Diagnosis
+CTR,lightgray
+SCZ,mediumorchid
+CTR_High,#f5bad3
+CTR_Low,#f0dbad
+CTR Inf+,#f5bad3
+CTR Inf-,#f0dbad
+SCZ_High,#e848af
+SCZ_Low,#f5c842
+SCZ Inf+,#e848af
+SCZ Inf-,#f5c842
+SCZ glymph-,#7d23ccff
+SCZ glymph+,#cf5eeeff
+
+High,#E7298A
+Low,#E6AB02
+
+/Cohorts
+HBCC,#E41A1C
+MSSM,#377EB8
+ROSMAP,#4DAF4A
+Gerstner,orange
+
+/Gender
+Female,salmon
+female,salmon
+F,salmon
+Male,lightblue
+male,lightblue
+M,lightblue
+
+NA,grey95
+other,grey35
+Other,grey35
+unknown,grey50
+Unknown,grey50
+none,#386cb0

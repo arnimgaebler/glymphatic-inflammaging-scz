@@ -1,0 +1,33 @@
+# Data are never part of the repository (patient data)
+data/
+*.xlsx
+*.xls
+*.csv
+*.idat
+*.mat
+# exceptions: small reference tables needed by the post-mortem R scripts (no individual data)
+!postmortem/R/colour_map.csv
+!postmortem/R/ensembl_gene_map.csv
+
+# Results are created at runtime
+results/
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# MATLAB
+*.asv
+*.mlx~
+
+# Python / imaging (images, trained models, local configuration)
+__pycache__/
+*.pyc
+*.nii
+*.nii.gz
+*.mgz
+*.dcm
+*.pkl
+python/config.yaml

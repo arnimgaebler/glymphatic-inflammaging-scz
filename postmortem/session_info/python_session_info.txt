@@ -1,0 +1,15 @@
+-----
+anndata             0.11.4
+harmonypy           0.0.10
+igraph              0.11.9
+leidenalg           0.10.2
+matplotlib          3.10.7
+numpy               2.2.6
+pandas              2.3.3
+scanpy              1.11.5
+seaborn             0.13.2
+session_info        v1.0.1
+-----
+Python 3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+Linux-5.15.0-202-generic-x86_64-with-glibc2.35
+-----

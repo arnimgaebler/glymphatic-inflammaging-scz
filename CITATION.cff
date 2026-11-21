@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Glymphatic dysfunction and inflammaging in schizophrenia - analysis code (in vivo imaging, polygenic risk, DNA methylation, post-mortem snRNA-seq)"
+type: software
+authors:
+  - family-names: "Gaebler"
+    given-names: "Arnim Johannes"
+    affiliation: "Department of Psychiatry, Psychotherapy and Psychosomatics, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0002-8816-3415"
+  - family-names: "Tan"
+    given-names: "Xiaolin"
+    affiliation: "Shengjing Hospital of China Medical University"
+repository-code: "https://github.com/arnimgaebler/glymphatic-inflammaging-scz"
+license: MIT
+version: "1.0.0"
+date-released: "2026-10-11"  # PLACEHOLDER - set to the release date
+preferred-citation:
+  type: article
+  title: "Multimodal evidence for impaired glymphatic brain clearance as a mediator of \"inflammaging\" in schizophrenia - integrating insights from in vivo neuroimaging, omics, and post-mortem single nucleus-RNA-Seq data"
+  authors:
+    - family-names: "Tan"
+      given-names: "Xiaolin"
+    - family-names: "Simon"
+      given-names: "Malte"
+    - family-names: "Rosebrock"
+      given-names: "Daniel"
+    - family-names: "Firuleva"
+      given-names: "Mariia"
+    - family-names: "Gruber-Schoffnegger"
+      given-names: "Doris"
+    - family-names: "Fuerst"
+      given-names: "Marisa"
+    - family-names: "Aldisi"
+      given-names: "Rana"
+    - family-names: "Heilmann-Heimbach"
+      given-names: "Stefanie"
+    - family-names: "Bechter"
+      given-names: "Karl"
+    - family-names: "Schnellbaecher"
+      given-names: "Gereon"
+    - family-names: "Frodl"
+      given-names: "Thomas"
+    - family-names: "Mathiak"
+      given-names: "Klaus"
+    - family-names: "Gaebler"
+      given-names: "Arnim Johannes"
+  journal: "bioRxiv"
+  year: 2026
+  doi: "10.64898/2026.09.24.753662"  # preprint DOI - replace by the journal DOI after publication

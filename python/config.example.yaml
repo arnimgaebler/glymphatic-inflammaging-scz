@@ -1,0 +1,53 @@
+# Configuration of the imaging pipeline (DTI-ALPS, choroid plexus volume, brain age).
+# Copy to config.yaml and adapt the paths. All paths below are examples; the directory layout
+# (sub-folders and file names) is the one expected by the scripts.
+
+processes: 15                 # parallel subjects for the FSL/FreeSurfer steps (paper runs: 15-16)
+
+alps:
+  # Raw DICOM folders: <dicom_root>/<subject>/<subject>_DTI and <subject>_3D (patients and controls together)
+  dicom_root: /data/glymphatic/lab/all
+  # Results: <results_root>/<subject>/<subject>_DTI (tensor fit) and <subject>_3D (T1, registrations, ROIs)
+  results_root: /data/glymphatic/res/all
+  # ROI masks in MNI152 1 mm space: SCRl/SCRr (superior corona radiata, projection fibres),
+  # SLFl/SLFr (superior longitudinal fasciculus, association fibres)
+  roi_dir: /data/glymphatic/res/alps_masks
+  mni_template: /usr/local/fsl/data/standard/MNI152_T1_1mm_brain.nii.gz
+  b0_bet_fraction: 0.2        # bet2 -f for the b0 brain mask
+  t1_bet_fraction: 0.6        # bet -f for the T1 (robust centre estimation, -R)
+  output_csv: ALPS.csv        # written to results_root; the original header line ended with an
+                              # empty field (trailing comma), which is no longer written
+
+cpv:
+  # Method 1: deep-learning segmentation (Eisma et al. 2024, docker image of github.com/hettk-/chp_seg)
+  chpseg_input_root: /data/glymphatic/chp_seg/all         # <subject>/t1.nii.gz
+  chpseg_results_root: /data/glymphatic/chp_seg/all_res   # <subject>/t1/t1_chp_mask.nii.gz, <subject>/sienax/
+  chpseg_docker_image: kilianhett/chp_seg:1.0.1
+  chpseg_output_xlsx: /data/glymphatic/chp_seg/res.xlsx   # subject, left_volume, right_volume, brain_volume (mm3)
+  # Method 2: FreeSurfer + Gaussian mixture model (Tadayon et al. 2020)
+  freesurfer_input_root: /data/glymphatic/cpv/all/        # <subject>/T1/co*.nii.gz
+  freesurfer_subjects_dir: /data/glymphatic/cpv/freesurfer_output
+  freesurfer_omp_threads: 2
+  # External script run_gmm_chp_segmentation.py from github.com/EhsanTadayon/choroid-plexus-segmentation
+  gmm_script: ./run_gmm_chp_segmentation.py
+  gmm_output_xlsx: choroid_susan_volumes.xlsx
+  gmm_skip_if_exists: true    # do not re-run the GMM if both hemisphere masks exist
+
+brain_age:
+  root: /data/glymphatic/brain_aging
+  feature_names_file: raw_data/region_gmv_csf_names.xlsx   # no header; first column = feature names
+  n_features: 284                                          # 142 grey matter + 142 CSF volumes (Neuromorphometrics, CAT12)
+  cohort_file: preprocessing_data/hc_sz_tiv.xlsx           # local cohort: group HC/SZ, age, gender_factor, features
+  # openBHB controls (n = 3,227; file used for the reported results, confirmed by X. Tan)
+  external_controls_file: preprocessing_data/openBHB_tiv.xlsx
+  control_label: HC
+  patient_label: SZ
+  sexes: [male, female]       # separate models per sex (values of gender_factor)
+  scaler: standard            # 'standard' (z-scaling, paper) or 'robust'
+  cv_folds: 5
+  cv_seed: 154870             # KFold(shuffle=True, random_state=cv_seed)
+  param_grid:
+    svr__C: [10, 20, 30, 40, 50]
+    svr__gamma: [scale, auto, 0.0001, 0.001, 0.01, 0.1, 0.15]
+    svr__epsilon: [0.0005, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8, 1.0]
+  n_jobs: -1                  # GridSearchCV parallel jobs
