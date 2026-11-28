@@ -5,6 +5,9 @@
 #           Paths can be overridden without editing this file:
 #             - command line:  Rscript run_analysis.R --data <dir> --out <dir>
 #             - environment :  GLYMPH_DATA_DIR, GLYMPH_OUTPUT_DIR
+#           The study table can be replaced (sensitivity analyses, e.g. PRS without
+#           missingness filter): Rscript run_analysis.R --imaging <file in data dir>
+#           or environment GLYMPH_IMAGING_FILE.
 # -----------------------------------------------------------------------------
 
 #' Build the configuration list
@@ -33,8 +36,10 @@ make_config <- function(repo_root, data_dir = NULL, output_dir = NULL, figure_st
 
     # Input files (see README, section "Data")
     files = list(
-      imaging         = "all_data_0524_rest_corrected.xlsx",  # one row per subject (patients + controls);
+      imaging         = Sys.getenv("GLYMPH_IMAGING_FILE", unset = "all_data_0524_risk_allele_prs_callrate0.1.xlsx"),  # one row per subject (patients + controls);
                                                   # = all_data_0524.xlsx with the corrected 'rest' PRS (CHANGES.md Nr. 1)
+                                                  # and all six PRS from risk-allele dosages (CHANGES.md Nr. 10),
+                                                  # SNP and sample missingness < 0.1 (CHANGES.md Nr. 11)
       cpv_freesurfer  = "cpv_freesurfer.xlsx",    # FreeSurfer/GMM choroid plexus volumes, SAME ROW ORDER as imaging
       brain_age       = "bag_all_20260713.xlsx",  # brain age model output, matched by 'subject'
       dnam_patients   = "alldata_newDNAm_harmonised.csv",  # imaging table + DNAm age gap (in-house cohort)

@@ -4,7 +4,7 @@
 #           (Figures 1-4 and 8C-D of the preprint). Runs scripts/01_* to 09_*
 #           in order. Each script writes its figures to results/figures,
 #           numerical results to results/tables and text reports to results/text.
-# Usage   : Rscript run_analysis.R [--data <data_dir>] [--out <output_dir>] [--only 03,05]
+# Usage   : Rscript run_analysis.R [--data <data_dir>] [--out <output_dir>] [--only 03,05] [--imaging <study table in data_dir>]
 #                                  [--style preprint|brain]
 #           (defaults: ./data, ./results, preprint figure labels; see config/config.R)
 #           --style brain: figure labels in the style of the journal Brain (italic P,
@@ -33,6 +33,7 @@ get_arg <- function(flag) {
 }
 
 source(file.path(repo_root, "config", "config.R"))
+if (!is.null(get_arg("--imaging"))) Sys.setenv(GLYMPH_IMAGING_FILE = get_arg("--imaging"))
 cfg <- make_config(repo_root, data_dir = get_arg("--data"), output_dir = get_arg("--out"),
                    figure_style = get_arg("--style"))
 options(glymph.figure_style = cfg$figure_style)   # read by the figure label helpers in R/plotting.R
@@ -59,6 +60,7 @@ dir.create(cfg$output_dir, showWarnings = FALSE, recursive = TRUE)
 message("Data   : ", normalizePath(cfg$data_dir, mustWork = FALSE))
 message("Output : ", normalizePath(cfg$output_dir, mustWork = FALSE))
 message("Figure labels: ", cfg$figure_style)
+message("Study table: ", cfg$files$imaging)
 
 for (step in steps) {
   message("\n==== ", step, " ====")

@@ -10,10 +10,19 @@ authors:
   - family-names: "Tan"
     given-names: "Xiaolin"
     affiliation: "Shengjing Hospital of China Medical University"
+    orcid: "https://orcid.org/0009-0002-8619-125X"
+  - family-names: "Simon"
+    given-names: "Malte"
+    affiliation: "Evotec SE, Hamburg, Germany"
+    orcid: "https://orcid.org/0000-0003-3959-7978"
+  - family-names: "Rosebrock"
+    given-names: "Daniel"
+    affiliation: "Evotec SE, Hamburg, Germany"
+    orcid: "https://orcid.org/0000-0002-4818-4983"
 repository-code: "https://github.com/arnimgaebler/glymphatic-inflammaging-scz"
 license: MIT
 version: "1.0.0"
-date-released: "2026-10-11"  # PLACEHOLDER - set to the release date
+date-released: "2026-11-26"
 preferred-citation:
   type: article
   title: "Multimodal evidence for impaired glymphatic brain clearance as a mediator of \"inflammaging\" in schizophrenia - integrating insights from in vivo neuroimaging, omics, and post-mortem single nucleus-RNA-Seq data"

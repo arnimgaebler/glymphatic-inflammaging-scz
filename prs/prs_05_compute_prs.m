@@ -7,9 +7,10 @@ function prs_05_compute_prs(cfg)
 %
 %       PRS = sum_k log(OR_k) * G_k  /  (number of non-missing SNPs)
 %
-%   G_k = dosage (0/1/2) of the ALT allele of SNP k (alleles were harmonised
-%   to the risk allele when the genotype table was built), OR_k = GWAS odds
-%   ratio of the index SNP (topOR); an OR < 1 is replaced by 1/OR. Missing
+%   G_k = dosage (0/1/2) of the RISK allele of SNP k (SNP_table_riskdose.csv
+%   of step 1; cfg.alignToRiskAllele = false: ALT allele as in the preprint,
+%   see CHANGES.md), OR_k = GWAS odds ratio of the index SNP (topOR); an
+%   OR < 1 is replaced by 1/OR, i.e. the OR of the risk allele. Missing
 %   genotypes are skipped; the sum is divided by the number of non-missing
 %   SNPs of the sample (Section 4.6 writes the plain sum).
 %
@@ -29,7 +30,13 @@ gwasTableGoUnique.topOR(gwasTableGoUnique.topOR < 1) = ...
 gwasTableGenotyped.topOR(gwasTableGenotyped.topOR < 1) = ...
     ones(size(gwasTableGenotyped.topOR(gwasTableGenotyped.topOR < 1), 1), 1) ./ gwasTableGenotyped.topOR(gwasTableGenotyped.topOR < 1);
 
-snpTableGenedose = readtable(out("SNP_table_genedose.csv"));
+if ~isfield(cfg, 'alignToRiskAllele') || cfg.alignToRiskAllele
+    snpTableGenedose = readtable(out("SNP_table_riskdose.csv"));
+    fprintf('PRS from risk-allele dosages.\n');
+else
+    snpTableGenedose = readtable(out("SNP_table_genedose.csv"));
+    fprintf('PRS from ALT-allele dosages (as in the preprint; alignToRiskAllele = false).\n');
+end
 snpTableFix = readtable(out("SNP_table_fix_genotyped.csv"));
 
 % SNPs of loci with GO terms of interest (rows of the SNP tables, in the row

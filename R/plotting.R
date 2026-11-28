@@ -42,6 +42,11 @@ figure_style <- function() getOption("glymph.figure_style", "preprint")
 #' Is the Brain figure style active?
 brain_style <- function() identical(figure_style(), "brain")
 
+#' Displayed text of axis/tile labels: British spelling "Ageing" in the Brain style
+#' (figure labels only - data, factor levels and result tables keep "Aging").
+#' @param x Character vector of labels.
+figure_text <- function(x) if (brain_style()) gsub("Aging", "Ageing", x, fixed = TRUE) else x
+
 #' p-value as plotmath expression string in Brain style (number part only)
 #' @param p Numeric vector.
 #' @return Character vector such as '"0.012"' or '"2.4" %*% 10^-4' or '"0.050"'
@@ -407,7 +412,7 @@ plot_t_value_heatmap <- function(res, file, cfg, width = 3.5, height = 1, show_l
     ggplot2::geom_text(ggplot2::aes(label = star), color = "black", size = 6) +
     ggplot2::theme_minimal() +
     ggplot2::labs(x = "", y = "") +
-    ggplot2::scale_x_discrete(expand = c(0, 0), position = "top") +
+    ggplot2::scale_x_discrete(expand = c(0, 0), position = "top", labels = figure_text) +
     ggplot2::scale_y_discrete(expand = c(0, 0)) +
     ggplot2::theme(
       legend.position = if (show_legend || legend_only) "top" else "none",

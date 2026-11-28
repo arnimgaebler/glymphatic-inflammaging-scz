@@ -60,7 +60,7 @@ run_alps_prs <- function(d, group_var, name, file_name) {
   p <- plot_group_violin(d_plot, group_var, "alps", summ, posthoc$p_adjusted,
                          subtitle = test_subtitle(p_group, "f_group"),
                          colors = prs_colors(name), shapes = prs_shapes(name), y_label = "ALPS",
-                         style = violin_style("subgroup", axis_text_x = 14),
+                         style = violin_style("subgroup", axis_text_x = 14), x_labels = figure_text,
                          seed = cfg$plot_jitter_seed)
   save_figure(p, cfg, file_name, png_size = c(11.0, 11.0))
 }
@@ -78,7 +78,7 @@ run_cpv_prs <- function(d, group_var, name, file_name) {
   p <- plot_group_violin(d_plot, group_var, "cpv_composite_scaled", summ, posthoc$p_adjusted,
                          subtitle = test_subtitle(p_group, "f_group"),
                          colors = prs_colors(name), shapes = prs_shapes(name),
-                         y_label = "CPV [Z-Score]", style = violin_style("subgroup", axis_text_x = 14),
+                         y_label = "CPV [Z-Score]", style = violin_style("subgroup", axis_text_x = 14), x_labels = figure_text,
                          seed = cfg$plot_jitter_seed)
   save_figure(p, cfg, file_name, png_size = c(11.0, 11.0))
 }

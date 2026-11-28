@@ -14,7 +14,7 @@ Code changes relative to the scripts that produced the preprint's numbers are li
 
 | Step | Script | Input (`data/`) | Output (`results/`) | Paper |
 |---|---|---|---|---|
-| PRS 1 | `prs/prs_01_filter_snps.m` | Supplementary Table 3 of Trubetskoy et al. (2022), `SNP_table_fix.csv`, `SNP_table_gt.csv` | genotyped index SNPs, allele dosages (no missingness filter) | 4.6 |
+| PRS 1 | `prs/prs_01_filter_snps.m` | Supplementary Table 3 of Trubetskoy et al. (2022), `SNP_table_fix.csv`, `SNP_table_gt.csv` | genotyped index SNPs with < 10 % missing genotypes, samples with < 10 % missing genotypes, risk-allele dosages (CHANGES.md Nr. 10, 11) | 4.6 |
 | PRS 2 | `prs/prs_02_split_loci_into_genes.m` | step 1 | one row per gene of each locus | 4.6 |
 | PRS 3 | `prs/prs_03_go_mapping.R` | step 2 | GO terms per gene (biomaRt / Ensembl) | 4.6 |
 | PRS 4 | `prs/prs_04_assign_loci_to_pathways.m` | steps 2–3 | loci per pathway (immune, senescence, reactive oxygen, genome maintenance, aging) | 4.6, Fig. 3A |
@@ -43,7 +43,7 @@ The image processing steps (DTI-ALPS, CPV, brain-age model) are in `python/`, wi
 - **R** ≥ 4.2 (developed with R 4.2.3; tested with R 4.4.2). Packages:
   `dplyr`, `tidyr`, `readxl`, `readr`, `ggplot2`, `ggpubr`, `scales`, `patchwork`, `svglite`,
   `car`, `multcomp`, `emmeans`, `sandwich`, `MASS`, `lme4`, `lmerTest`, `robustlmm`, `parameters`,
-  `broom.mixed`, `psych`, `lavaan` (paper: 0.6-21).
+  `broom.mixed`, `psych`, `lavaan` (paper: 0.7-3).
   For `prs/` and `dnam/` additionally: `biomaRt`, `minfi`, `ENmix`, `FlowSorted.Blood.EPIC`,
   `IlluminaHumanMethylationEPICmanifest`, `IlluminaHumanMethylationEPICanno.ilm10b4.hg19`,
   `GEOquery`, `data.table`, `impute` (Bioconductor), and `maxprobes` (GitHub: markgene/maxprobes;
@@ -84,8 +84,9 @@ data/
 └── prs/                     # inputs of prs/ (Supplementary Table 3.xls, SNP_table_fix.csv, SNP_table_gt.csv)
 ```
 
-Main columns of `all_data_0524_rest_corrected.xlsx` (the study table `all_data_0524.xlsx` with the
-corrected `rest` PRS of `prs/`, see CHANGES.md Nr. 1; file name set in `config/config.R`):
+Main columns of `all_data_0524_risk_allele_prs_callrate0.1.xlsx` (the study table `all_data_0524.xlsx`
+with the PRS of `prs/`: corrected `rest` PRS, risk-allele dosages, missingness filter 0.1; CHANGES.md Nr. 1,
+10, 11; file name set in `config/config.R`):
 
 | Column | Meaning |
 |---|---|
@@ -150,4 +151,4 @@ Arnim Johannes Gaebler, Department of Psychiatry, Psychotherapy and Psychosomati
 
 ## License
 
-MIT License, see `LICENSE`. <!-- TODO before publishing: license of postmortem/ (code by Evotec SE) – awaiting Evotec's consent; then add Evotec SE to LICENSE. -->
+MIT License, see `LICENSE`. The post-mortem code in `postmortem/` (written by Malte Simon and Daniel Rosebrock, Evotec SE) is copyright Evotec SE and released under the same MIT licence with Evotec's consent.

@@ -26,6 +26,16 @@ if isempty(goFile)
 end
 goTerms = readtable(goFile);
 
+% Only genes of the loci in this run. The GO table may cover more loci (e.g. the
+% table of all genotyped loci used with a SNP missingness filter in prs_01);
+% without a filter every GO gene is present and nothing is dropped.
+inRun = ismember(string(goTerms.hgnc_symbol), string(gwasSingleGene.singleGene));
+if ~all(inRun)
+    fprintf('GO table: %d of %d genes are not on a locus of this run (filtered SNPs) - ignored.\n', ...
+        numel(unique(goTerms.hgnc_symbol(~inRun))), numel(unique(goTerms.hgnc_symbol)));
+    goTerms = goTerms(inRun, :);
+end
+
 % Gene x GO-term matrix (one row per gene, one column per GO term of that gene)
 [genesFromGoList, ia, ic] = unique(goTerms.hgnc_symbol);
 genesFromGoList = string(genesFromGoList);

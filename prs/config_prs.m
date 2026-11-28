@@ -18,7 +18,16 @@ function cfg = config_prs(overrides)
 %                     during manuscript preparation
 %                     (GOterms_glymphatic_threshold_snp_callrate_1.csv) is accepted as well.
 %
-%   No SNP or sample missingness filter is applied: the PRS of the preprint
+%     alignToRiskAllele - true (default): PRS from the dosage of the risk allele
+%                     (CHANGES.md). false: ALT-allele dosage for every SNP, as in
+%                     the preprint (used only by the equivalence check).
+%
+%     maxSnpMissingRate, maxSampleMissingRate - missingness filter: keep SNPs /
+%                     samples whose share of missing genotypes is below the
+%                     value. Default 0.1 / 0.1 (CHANGES.md Nr. 11). Inf / Inf = no
+%                     filter, as for the preprint PRS (equivalence check).
+%
+%   The PRS of the preprint (no filter)
 %   were computed from all genotyped index SNPs and all samples (missing
 %   genotypes are skipped when the PRS is averaged, see prs_05_compute_prs).
 %
@@ -36,6 +45,9 @@ cfg.gwasSheet         = "ST3 -  discovery + replication";
 cfg.gwasRange         = "A2:O288";             % 287 genome-wide significant loci
 cfg.snpPositionsFile  = 'SNP_table_fix.csv';
 cfg.snpGenotypesFile  = 'SNP_table_gt.csv';
+cfg.alignToRiskAllele = true;
+cfg.maxSnpMissingRate = 0.1;
+cfg.maxSampleMissingRate = 0.1;
 
 if nargin > 0
     names = fieldnames(overrides);

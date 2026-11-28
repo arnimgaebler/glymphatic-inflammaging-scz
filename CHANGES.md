@@ -72,13 +72,35 @@ that change nothing for the study data but protect other users.
    in Figure 8B, doublet removal for Gerstner microglia, and a new ComBat sensitivity analysis. Details are
    in `postmortem/README.md`. With Evotec's agreement (2026-11-06), Evotec-internal paths are replaced by the
    placeholder `<data_dir>`, and the Gerstner sample-table name written in G8 now matches the one read in R.
+10. **Allele orientation of all pathway PRS (Section 4.6; Figure 3).** The PRS weights each index SNP
+    with log(OR) of its risk allele (an OR < 1 is replaced by 1/OR) and should therefore count risk
+    alleles. The genotype table, however, is not harmonised to the risk allele: REF is the GWAS
+    allele A1 (the allele the OR of Trubetskoy et al. refers to) and ALT = A2 for every SNP, and the
+    original code counted the ALT allele. For SNPs with OR(A1) > 1 (about half) the protective allele
+    was therefore counted. `prs/prs_01_filter_snps.m` now derives the risk allele from A1/A2 and the
+    OR and uses its dosage (`SNP_table_riskdose.csv`; per-SNP orientation in
+    `SNP_allele_orientation.csv`). Alleles not matching the GWAS (second ALT allele of a multi-allelic
+    site) are excluded. All six pathway PRS and every analysis using them change (Figure 3; tables read
+    `all_data_0524_risk_allele_prs_callrate0.1.xlsx`, see Nr. 11). `config_prs(struct('alignToRiskAllele', false))` reproduces
+    the preprint PRS. Check against an independent genome-wide PRS (PRS-CS, computed in Bonn for 136 of
+    the genotyped samples): the score over all 279 genotyped index SNPs correlated at ρ = −0.19 with it
+    in the original orientation and at ρ = +0.47 after correction.
+11. **Genotype missingness filter for the PRS (Section 4.6; Figure 3).** The preprint PRS used all
+    genotyped index SNPs and all samples. Index SNPs with ≥ 10 % missing genotypes and samples with
+    ≥ 10 % missing genotypes are now excluded (missing rates computed on the unfiltered genotype table,
+    as in the original threshold variant of the analysis code, which this reproduces exactly). In the
+    study data 219 of 279 index SNPs (217 after Nr. 10) and 139 of 146 samples remain; 4 patients of the
+    study table lose their PRS (104 instead of 108 patients with PRS). The unfiltered PRS are obtained with
+    `config_prs(struct('maxSnpMissingRate', Inf, 'maxSampleMissingRate', Inf))`.
 
 ## Behaviour-preserving changes
 
-- PRS pipeline: the SNP and sample call-rate threshold loops were removed; the published PRS used
-  the least restrictive variant (call rate threshold 1). Output file names lose the threshold
-  suffix. Results are identical unless an index SNP has no valid genotype in any sample (such a
-  SNP was dropped by the old filter and is now kept).
+- PRS pipeline: the loops over several SNP and sample call-rate thresholds were replaced by one
+  missingness filter with two parameters (`maxSnpMissingRate`, `maxSampleMissingRate` in
+  `prs/config_prs.m`; default 0.1 / 0.1, see Nr. 11). Output file names lose the threshold suffix.
+  With Inf / Inf the preprint PRS (threshold 1) are reproduced, except that an index SNP without any
+  valid genotype would now be kept (none in the study data).
+- `run_analysis.R --imaging <file>` runs the analyses with another study table (sensitivity analyses).
 - Statistics: one script per figure with shared functions in `R/`; scripts no longer depend on
   objects left in the R session by other scripts; all paths in `config/config.R`.
 - Assertions instead of silent assumptions: the FreeSurfer CPV table must have the same subject
