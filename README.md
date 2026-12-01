@@ -1,5 +1,7 @@
 # Glymphatic dysfunction and "inflammaging" in schizophrenia – in vivo image processing and analysis code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721013.svg)](https://doi.org/10.5281/zenodo.24721013)
+
 Analysis code for the in vivo part of the study: DTI-ALPS index and choroid plexus volume (CPV) as MRI markers of glymphatic function in 115 patients with schizophrenia (SCZ) and 73 healthy controls (CTR), their relation to antipsychotic medication, peripheral inflammatory markers, pathway-specific polygenic risk scores (PRS), cognition (BACS; structural equation models), MRI brain age and DNA methylation (PCGrimAge) age.
 
 This repository contains the analysis code for:
@@ -143,7 +145,7 @@ Statistical conventions (as in the paper): one-sided tests in the hypothesised d
 
 ## Citation
 
-If you use this code, please cite the paper above (see also `CITATION.cff`).
+If you use this code, please cite the paper above (see also `CITATION.cff`). The code itself is archived at Zenodo: version 1.0.0, https://doi.org/10.5281/zenodo.24721013 (all versions: https://doi.org/10.5281/zenodo.24721012).
 
 ## Contact
 

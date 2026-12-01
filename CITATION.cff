@@ -22,7 +22,8 @@ authors:
 repository-code: "https://github.com/arnimgaebler/glymphatic-inflammaging-scz"
 license: MIT
 version: "1.0.0"
-date-released: "2026-11-26"
+doi: "10.5281/zenodo.24721013"
+date-released: "2026-12-01"
 preferred-citation:
   type: article
   title: "Multimodal evidence for impaired glymphatic brain clearance as a mediator of \"inflammaging\" in schizophrenia - integrating insights from in vivo neuroimaging, omics, and post-mortem single nucleus-RNA-Seq data"
